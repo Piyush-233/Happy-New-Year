@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 🎆</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background-image: url("lavender.jpg");
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  overflow: hidden;
+  color: white;
+}
+
+h1 {
+  font-size: 32px;
+  margin-bottom: 10px;
+  color: #3D2C5E;
+}
+
+h2 {
+  font-size: 20px;
+  margin-bottom: 20px;
+  color: #3D2C5E;
+}
+
+.cake-container {
+  position: relative;
+  width: 260px;
+  height: 320px;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 🎂 Cake Image */
+.cake {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.cake img {
+  width: 100%;
+  transition: transform 0.8s ease;
+}
+
+/* Slice illusion using clipping */
+.left, .right {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.left { left: 0; }
+.right { right: 0; }
+
+.left img {
+  transform-origin: right center;
+}
+
+.right img {
+  transform-origin: left center;
+}
+
+.cut .left img {
+  transform: translateX(-35px) rotate(-8deg);
+}
+
+.cut .right img {
+  transform: translateX(35px) rotate(8deg);
+}
+
+/* 🔪 Realistic Knife */
+
+/* 🔪 PNG Knife */
+.knife {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;       /* adjust if needed */
+  height: auto;
+  pointer-events: none;
+}
+
+.knife img {
+  width: 100%;
+  display: block;
+}
+
+/* Keep your existing animation */
+.cut-knife {
+  animation: knifeCut 0.8s ease forwards;
+}
+
+
+
+
+.cut-knife {
+  animation: knifeCut 0.8s ease forwards;
+}
+
+@keyframes knifeCut {
+  to { top: 70px; }
+}
+
+/* 🎉 Confetti */
+.confetti {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  top: -10px;
+  animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+.hint {
+  margin-top: 12px;
+  font-size: 16px;
+  opacity: 0.9;
+}
+
+@media (max-width: 480px) {
+  .cake-container {
+    width: 200px;
+    height: 260px;
+  }
+  .cake {
+    width: 200px;
+    height: 200px;
+  }
+  h1 {
+    font-size: 26px;
+  }
+}
+
+/* 🎆 Fireworks */
+.firework {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  animation: explode 1.2s ease-out forwards;
+}
+
+@keyframes explode {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--x), var(--y)) scale(1);
+    opacity: 0;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div>
+  <h1>🎆 Happy New Year 2026 🎆</h1>
+  <h2>Tap the cake to celebrate</h2>
+
+  <div class="cake-container" onclick="cutCake()">
+
+    <div class="knife" id="knife">
+  <img src="knife.png" alt="Knife">
+</div>
+
+    <div class="cake" id="cake">
+      <div class="left">
+        <img src="cakel.png" alt="Cake">
+      </div>
+      <div class="right">
+        <img src="caker.png" alt="Cake">
+      </div>
+    </div>
+
+  </div>
+
+
+<script>
+let cut = false;
+
+function cutCake() {
+  if (cut) return;
+  cut = true;
+
+  document.getElementById("knife").classList.add("cut-knife");
+
+  setTimeout(() => {
+    document.getElementById("cake").classList.add("cut");
+    launchConfetti();
+    launchFireworks();
+  }, 600);
+}
+
+function launchConfetti() {
+  for (let i = 0; i < 100; i++) {
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.backgroundColor =
+      ["#ff0","#0ff","#f0f","#0f0","#f00","#00f"][Math.floor(Math.random() * 6)];
+    c.style.animationDuration = (2 + Math.random() * 2) + "s";
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 4000);
+  }
+}
+
+function launchFireworks() {
+  for (let i = 0; i < 6; i++) {
+    setTimeout(createFirework, i * 400);
+  }
+}
+
+function createFirework() {
+  const x = Math.random() * window.innerWidth;
+  const y = Math.random() * window.innerHeight / 2;
+
+  for (let i = 0; i < 30; i++) {
+    const fw = document.createElement("div");
+    fw.className = "firework";
+    fw.style.left = x + "px";
+    fw.style.top = y + "px";
+    fw.style.backgroundColor =
+      ["#ff0", "#ff5733", "#0ff", "#f0f", "#0f0", "#fff"]
+      [Math.floor(Math.random() * 6)];
+
+    const angle = Math.random() * 2 * Math.PI;
+    const distance = Math.random() * 120 + 40;
+
+    fw.style.setProperty("--x", Math.cos(angle) * distance + "px");
+    fw.style.setProperty("--y", Math.sin(angle) * distance + "px");
+
+    document.body.appendChild(fw);
+    setTimeout(() => fw.remove(), 1200);
+  }
+}
+
+</script>
+
+
+</body>
+</html>
